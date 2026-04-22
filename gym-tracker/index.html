@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GymTracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="navbar__brand">
+      <span class="navbar__icon">&#127947;</span>
+      <span class="navbar__title">GymTracker</span>
+    </div>
+    <ul class="navbar__links">
+      <li><button class="nav-btn active" data-section="dashboard">Dashboard</button></li>
+      <li><button class="nav-btn" data-section="log">Registrar</button></li>
+      <li><button class="nav-btn" data-section="history">Historial</button></li>
+      <li><button class="nav-btn" data-section="records">Records</button></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">&#9776;</button>
+  </nav>
+
+  <main class="main">
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="section active">
+      <h2 class="section__title">Dashboard</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-card__value" id="stat-total">0</span>
+          <span class="stat-card__label">Entrenamientos totales</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__value" id="stat-week">0</span>
+          <span class="stat-card__label">Esta semana</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__value" id="stat-streak">0</span>
+          <span class="stat-card__label">Racha (d&iacute;as)</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__value" id="stat-prs">0</span>
+          <span class="stat-card__label">Records personales</span>
+        </div>
+      </div>
+
+      <h3 class="subsection__title">Progreso semanal (kg totales levantados)</h3>
+      <div class="chart-container">
+        <canvas id="weekChart"></canvas>
+        <div class="chart-labels" id="weekLabels"></div>
+      </div>
+
+      <h3 class="subsection__title">Último entrenamiento</h3>
+      <div id="lastWorkout" class="card empty-state">No hay entrenamientos registrados aún.</div>
+    </section>
+
+    <!-- LOG -->
+    <section id="log" class="section">
+      <h2 class="section__title">Registrar Entrenamiento</h2>
+
+      <div class="card">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="workoutDate">Fecha</label>
+            <input type="date" id="workoutDate" />
+          </div>
+          <div class="form-group">
+            <label for="workoutName">Nombre del entrenamiento</label>
+            <input type="text" id="workoutName" placeholder="Ej: Pecho y Tríceps" />
+          </div>
+          <div class="form-group">
+            <label for="workoutNotes">Notas</label>
+            <input type="text" id="workoutNotes" placeholder="Opcional..." />
+          </div>
+        </div>
+      </div>
+
+      <h3 class="subsection__title">Ejercicios</h3>
+
+      <div class="card add-exercise-card">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="exName">Ejercicio</label>
+            <input type="text" id="exName" placeholder="Ej: Press banca" list="exerciseList" />
+            <datalist id="exerciseList"></datalist>
+          </div>
+          <div class="form-group form-group--sm">
+            <label for="exSets">Series</label>
+            <input type="number" id="exSets" min="1" value="3" />
+          </div>
+          <div class="form-group form-group--sm">
+            <label for="exReps">Reps</label>
+            <input type="number" id="exReps" min="1" value="10" />
+          </div>
+          <div class="form-group form-group--sm">
+            <label for="exWeight">Peso (kg)</label>
+            <input type="number" id="exWeight" min="0" step="0.5" value="0" />
+          </div>
+          <div class="form-group form-group--sm">
+            <label for="exRpe">RPE</label>
+            <input type="number" id="exRpe" min="1" max="10" step="0.5" placeholder="7" />
+          </div>
+        </div>
+        <button class="btn btn--primary" id="addExerciseBtn">+ Agregar ejercicio</button>
+      </div>
+
+      <div id="exerciseList-log" class="exercise-list"></div>
+
+      <div class="form-actions">
+        <button class="btn btn--ghost" id="clearLogBtn">Limpiar</button>
+        <button class="btn btn--success" id="saveWorkoutBtn">Guardar entrenamiento</button>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="history" class="section">
+      <h2 class="section__title">Historial</h2>
+      <div class="toolbar">
+        <input type="text" id="historySearch" placeholder="Buscar ejercicio o entrenamiento..." class="search-input" />
+        <button class="btn btn--ghost btn--sm" id="clearHistoryBtn">Borrar todo</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+
+    <!-- RECORDS -->
+    <section id="records" class="section">
+      <h2 class="section__title">Records Personales</h2>
+      <div class="toolbar">
+        <input type="text" id="recordSearch" placeholder="Buscar ejercicio..." class="search-input" />
+      </div>
+      <div id="recordsList" class="records-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
